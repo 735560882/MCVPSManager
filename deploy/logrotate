@@ -1,0 +1,9 @@
+/var/log/mc-vps-manager/audit.jsonl {
+    weekly
+    rotate 12
+    compress
+    missingok
+    notifempty
+    su mc-vps-manager mc-vps-manager
+    create 0600 mc-vps-manager mc-vps-manager
+}

@@ -1,0 +1,8 @@
+table inet mc_vps_rcon_guard
+flush table inet mc_vps_rcon_guard
+table inet mc_vps_rcon_guard {
+    chain input {
+        type filter hook input priority -150; policy accept;
+        iifname != "lo" tcp dport 25575 drop
+    }
+}

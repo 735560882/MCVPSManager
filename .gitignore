@@ -1,0 +1,28 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.secret
+.kotlin/
+admin-key
+rcon-password
+.mc-rcon-password
+# Local deployment configuration and credentials
+config.env
+*.env.local
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Generated Android packages and local build outputs
+*.apk
+*.aab

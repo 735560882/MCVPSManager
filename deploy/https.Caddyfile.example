@@ -1,0 +1,5 @@
+# Adapt the hostname and merge into your existing Caddy configuration.
+# A public TLS certificate matching this hostname is required.
+mc.example.net {
+    reverse_proxy 127.0.0.1:8765
+}
