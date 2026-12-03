@@ -129,3 +129,16 @@ def test_real_rate_and_new_interface_baseline(monkeypatch, tmp_path):
     monitor.sample()
     network = monitor.snapshot["network"]
     assert network["upload_mbps"] is None and network["windows"]["60"]["covered_seconds"] == 0
+
+
+def test_forge_tick_query_is_skipped_without_forge(monkeypatch):
+    commands = []
+    monkeypatch.setattr(config, "FORGE_VERSION", "")
+    monkeypatch.setattr(minecraft, "service", lambda: {"ActiveState": "active", "MainPID": "0"})
+    monkeypatch.setattr(minecraft, "rcon", lambda value: commands.append(value) or "There are 1 of a max of 10 players online: Alex")
+    monitor = minecraft.MinecraftMonitor()
+    monitor.sample()
+    snapshot = monitor.read()
+    assert commands == ["list"]
+    assert snapshot["tps"] is None and snapshot["forge"] is None
+    assert snapshot["tick_reason"] == "当前配置未启用 Forge，无 tick 统计"

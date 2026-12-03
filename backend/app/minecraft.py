@@ -83,6 +83,16 @@ def java_process(pid):
     return None
 
 
+def tick_reason(tps, count):
+    if tps is not None:
+        return None
+    if not config.FORGE_VERSION:
+        return "当前配置未启用 Forge，无 tick 统计"
+    if count is None:
+        return "服务未就绪，无 tick 统计"
+    return "未取得 Forge 整体 tick 统计（命令不可用或输出格式不匹配）"
+
+
 class MinecraftMonitor:
     def __init__(self):
         self.snapshot = {}
@@ -114,7 +124,7 @@ class MinecraftMonitor:
                     players = [name.strip() for name in match[3].split(",") if name.strip()]
             except Unavailable:
                 pass
-            if count is not None:
+            if count is not None and config.FORGE_VERSION:
                 try:
                     tps, mspt = tick_metrics(rcon("forge tps"))
                 except Unavailable:
@@ -162,9 +172,10 @@ class MinecraftMonitor:
                 self.previous_state = current
             self.snapshot = dict(state=state, rcon_available=count is not None, players=players,
                                  online=count, maximum=maximum, configured_maximum=10, process=process,
-                                 minecraft="1.20.1", forge="47.4.28", java="17",
+                                 minecraft=config.MINECRAFT_VERSION or None, forge=config.FORGE_VERSION or None,
+                                 java=config.JAVA_VERSION or None,
                                  tps=tps, mspt=mspt, heap=None,
-                                 tick_reason=None if tps is not None else "未取得 Forge 整体 tick 统计（服务未就绪、命令不可用或输出格式不匹配）",
+                                 tick_reason=tick_reason(tps, count),
                                  heap_reason="未配置 JVM 堆监控接口")
 
     def read(self):
